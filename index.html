@@ -326,6 +326,10 @@ body:not([data-scene=s0]) #more-below{left:calc(50% - 16px);bottom:clamp(13px,2.
 #game,dialog{scroll-padding-block:.7rem}
 #toolbar .tools,#foot,.copy p,.copy h2,.copy h3,.note,.intro-line,.opening-clue,.score,.caption,.ticket b,.small,.challenge,.lab-readout,.lab-top h2,.tally,.bar,.flip-tip,.prediction,.bet,.pop-inner p,.pop-head h2,.chapter,.hand-name,.slip,.chart,.btn,.stub,.pop-inner li,.turn,.opening-answer{
  mask-image:var(--fine,none);mask-clip:no-clip}
+/* Dast strokes (e.g. گ in گل) can extend .43em beyond the text box.
+   Give the chalk mask extra paint area without changing layout or hit targets. */
+.copy h2,.copy h3,.pop-head h2,.lab-top h2,.intro-line,.hand-name,.ticket b,.btn.main{
+ box-shadow:0 0 0 .5em transparent}
 .wordmark,.hand-drawing,.coin-art,.book-art,.bloom,.pips,.stub b,.track i{mask-image:var(--dust,none);mask-clip:no-clip}
 .duet{width:min(100%,65rem);margin:auto;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);align-items:center;gap:clamp(3.3rem,6vw,7rem)}
 .copy,.stage{width:100%;position:relative;min-width:0}
