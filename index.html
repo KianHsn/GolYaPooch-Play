@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#203431">
-  <title>گل یا پوچ</title>
+  <title>چطور میشه با سکّه انداختن هم درست تصمیم گرفت؟</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-32 -32 64 64'%3E%3Cpath fill='%23fbf8e8' stroke='%23213732' stroke-width='4' d='M-29-3L-22-17-3-29 21-20 29 0 18 23 3 28-19 21-28 10Z M-22-17L-7 0 6-11 21-20 M-19 21L-4 8 8 1 18 23 M8 1L29 0'/%3E%3C/svg%3E">
   <!-- Vazirmatn
 Copyright 2015 The Vazirmatn Project Authors (https://github.com/rastikerdar/vazirmatn)
@@ -286,25 +286,30 @@ bdi[lang=en]{font-weight:700;color:var(--yellow)}
 .arrival #door{position:fixed;display:block;inset:0;width:100%;height:100%;z-index:10;cursor:zoom-in;transform:none;outline:none}
 .arrival #door.still{padding-top:63vh;font:1.6rem var(--head);color:white;text-shadow:0 1px 5px #101810,0 0 8px #000}
 .arrival #school-title{position:absolute;display:block;top:0;left:0;transform-origin:50% 50%;will-change:transform}
-.arrival #school-title .wordmark{animation:on-slate 1.22s .12s cubic-bezier(.34,.17,.44,.99) both}
+.arrival #school-title .wordmark{animation:on-slate 1.64s .12s linear both}
 .arrival #school-title:after{
  content:'';pointer-events:none;position:absolute;opacity:0;transform-origin:left center;transform:rotate(-40deg);
- width:10.3%;height:12%;background:linear-gradient(#fffef8,#fbf5db 43%,#d4c9af 90%);
+ width:6%;height:6%;background:linear-gradient(#fffef8,#fbf5db 43%,#d4c9af 90%);
  box-shadow:0 2px 4px #0713106b,inset 3px 0 #fff7;border-radius:15% 10% 6% 18%;
- animation:title-tip 1.22s .12s cubic-bezier(.34,.17,.44,.99) both,tip-height 1.22s .12s ease-in-out both;
+ animation:title-tip 1.64s .12s linear both,tip-height 1.64s .12s ease-in-out both;
 }
 @keyframes title-tip{
- 0%,3%{opacity:0;left:100%}5%{opacity:1}36%{left:52%}48%{left:49%}
- 86%{left:6%}97%{opacity:1}100%{left:2%;opacity:0}
+ 0%,53%{left:100%;opacity:0}
+ 3%,45%,56%,97%{opacity:1}
+ 48%,100%{left:0;opacity:0}
 }
 @keyframes tip-height{
- 0%{top:15%}11%{top:52%}15%{top:32%}20%{top:50%}23%{top:24%}30%{top:46%}38%{top:72%}
- 46%{top:23%}58%{top:51%}63%{top:17%}70%{top:44%}76%{top:74%}82%{top:41%}
- 88%{top:9%}95%{top:56%}100%{top:71%}
+ 0%,13%,26%,40%{top:16%}6%,20%,33%,48%{top:32%}
+ 53%,66%,80%,93%{top:66%}60%,73%,86%,100%{top:82%}
 }
 .arrival #board{will-change:transform}
 .arrival :is(#game,#toolbar,#foot){visibility:hidden}
-@keyframes on-slate{0%{clip-path:inset(0 0 0 100%);opacity:0}3%{clip-path:inset(0 0 0 100%);opacity:1}36%{clip-path:inset(0 0 0 52%)}48%{clip-path:inset(0 0 0 49%)}86%{clip-path:inset(0 0 0 6%)}100%{clip-path:inset(0)}}
+/* Reveal the two lines from right to left as the chalk moves across them. */
+@keyframes on-slate{
+ 0%{clip-path:polygon(100% 0,100% 0,100% 50%,100% 50%,100% 100%,100% 100%)}
+ 48%,53%{clip-path:polygon(100% 0,0 0,0 50%,100% 50%,100% 100%,100% 100%)}
+ 100%{clip-path:polygon(100% 0,0 0,0 50%,0 50%,0 100%,100% 100%)}
+}
 .chalk-tip{
  pointer-events:none;position:fixed;z-index:15;left:0;top:0;width:1.65rem;height:.49rem;margin-top:-.25rem;opacity:0;transform-origin:0 center;
  border-radius:24% 10% 10% 24%;background:var(--tooth,none),linear-gradient(#fff9,transparent 22%,#151a1940),var(--chalk-color,#fff);
@@ -386,8 +391,12 @@ p b,.note strong,.tip,.final-answer strong{color:var(--yellow)}
 
 /* The invitation stays on the board until the player asks for the first hand. */
 .cover{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;margin:auto;gap:.82rem}
-.cover h1{width:min(82%,26rem,44vh);aspect-ratio:480/186;line-height:0;transform:rotate(-1deg)}
-.wordmark{width:100%;font-family:var(--head);line-height:1}
+.cover h1,#school-title{container-type:inline-size}
+.cover h1{width:min(100%,33rem,70vh);transform:rotate(-1deg)}
+.wordmark{
+ display:block;text-align:center;text-wrap:balance;color:var(--yellow);
+ font:700 8.3cqi/1.6 Estedad,Vazir,Tahoma,sans-serif;
+}
 .intro-line{font-family:var(--head);font-size:1.56rem;color:var(--yellow);margin-top:.53rem}
 .opening-clue{font-size:1.53rem;line-height:1.4;text-wrap:balance}
 .cover-palm:after,.ticket:after,.hand:after{content:'';position:absolute;top:101%;width:47%;height:.23rem;
@@ -882,9 +891,7 @@ summary:hover,details[open] summary{color:var(--yellow)}
  .laboratory .challenge{margin-block:.4rem .58rem}
 }
 /* Opening question and first guess. */
-.opening-heading{display:contents}
 .welcome .opening-clue,.welcome .opening-answer{max-width:min(100%,35rem);line-height:1.48;text-wrap:balance}
-.welcome .intro-line{margin-block:.7rem .25rem}
 .welcome .opening-answer{font-size:1.56rem}
 .welcome .home-actions{margin-top:.68rem;transition:opacity .28s ease-out}
 .welcome.is-writing .home-actions{opacity:0}
@@ -901,7 +908,6 @@ summary:hover,details[open] summary{color:var(--yellow)}
  .first-hand{gap:.27rem}
 }
 @media(max-height:710px) and (min-width:861px){
- .welcome .intro-line{margin-block:.3rem .12rem}
  .welcome .opening-answer,.welcome .opening-clue{font-size:1.41rem;line-height:1.34}
  .welcome .home-actions{margin-top:.2rem}
 }
@@ -1134,9 +1140,7 @@ html.calm .reveal .surprise{opacity:1;transform:translateY(-12%)}
  #board:has(.duet,.laboratory) #foot{min-height:calc(var(--logo) + var(--logo-bottom))}
 }
 @media(min-width:861px) and (min-height:521px) and (max-height:630px){
- .welcome h1{width:min(37vh,22rem)}
  .welcome .opening-answer,.welcome .opening-clue{font-size:1.32rem;max-width:39rem}
- .welcome .intro-line{margin-block:.12rem}
 }
 @media(max-width:860px),(max-height:520px) and (orientation:landscape){
  :root{
@@ -1167,7 +1171,6 @@ html.calm .reveal .surprise{opacity:1;transform:translateY(-12%)}
  .route .visited span:after{width:3px;height:3px;border-radius:50%;right:calc(50% - 1.5px);opacity:.6}
  .route button[aria-current]:before{border-width:1.5px}
  #game{padding-inline:clamp(24px,6vw,42px)}
- .cover h1{width:min(72%,29vh,21rem)}
  #game .cover:not(.returning){gap:var(--section-gap)}
  #board .cover .intro-line,#board h2,#game .lab-top h2{
   font-size:clamp(1.08rem,4.8vw,1.32rem);line-height:1.65;text-wrap:balance;margin:0;
@@ -1255,7 +1258,6 @@ html.calm .reveal .surprise{opacity:1;transform:translateY(-12%)}
  .visibility-lesson .slip small{display:none}
  .visibility-lesson .visibility-results :is(td,th){padding-block:.06rem}
  .duet.visibility-lesson .four{margin-block:.25rem}
- .cover h1{width:min(65%,25vh)}
  .cover .opening-clue,.cover .opening-answer{line-height:1.39}
  #game .duet .copy p,#game .duet .note,#game .duet .reasons .btn{line-height:1.38}
  .duet .reasons{gap:.5rem}
@@ -1280,10 +1282,7 @@ html.calm .reveal .surprise{opacity:1;transform:translateY(-12%)}
  #game .welcome{
   display:grid;grid-template-columns:2fr 3fr;grid-template-rows:repeat(4,auto);column-gap:4vw;
  }
- .opening-heading{
-  display:flex;flex-direction:column;gap:1rem;align-items:center;grid-row:1/-1;
- }
- .opening-heading h1{width:min(94%,48vh)}
+ .welcome h1{grid-row:1/-1;justify-self:center;width:100%}
  .welcome .opening-clue,.welcome .opening-answer,.welcome .home-actions{justify-self:center}
  .welcome .opening-clue,.welcome .opening-answer{font-size:1.08rem;line-height:1.32}
  #game .duet{
@@ -1313,11 +1312,9 @@ html.calm .reveal .surprise{opacity:1;transform:translateY(-12%)}
 }
 @media(min-width:540px) and (max-height:370px){
  #game:has(.cover){padding-block:.15rem}
- #game .welcome{grid-template-columns:1fr 2fr;grid-template-rows:repeat(3,auto);column-gap:3vw}
+ #game .welcome{grid-template-rows:repeat(3,auto);column-gap:3vw}
  #game .cover.welcome{row-gap:.32rem}
- .opening-heading{grid-row:1/3;gap:.3rem;align-self:end}
- .opening-heading h1{width:min(90%,36vh)}
- #board .opening-heading .intro-line{font-size:1rem;line-height:1.45}
+ .welcome h1{grid-row:1/3;align-self:end}
  .welcome .home-actions{grid-column:1;grid-row:3;align-self:start;margin:0}
  .welcome .opening-clue,.welcome .opening-answer{grid-column:2;line-height:1.23}
  #game .first-hand{
@@ -1561,10 +1558,6 @@ const Art=(()=>{
    </g>`;
  }
  function paperBall(){return svg('-32 -32 64 64','paper-ball',wad(0,0,1,-9))}
- // The very same live lettering is used in the wide shot and on the board.
- function wordmark(){
-   return svg('0 0 480 186','wordmark',`<text x="224" y="116" fill="${ink}" font-size="115" text-anchor="middle" direction="rtl">گل یا پوچ</text>`);
- }
  function palm(isRed,singleButton){
    const sleeve=isRed?red:blue;
    return `<g transform="${isRed?'translate(304 0) scale(-1 1)':''}" fill="${paper}" stroke="${ink}" stroke-width="4.5">
@@ -1619,7 +1612,7 @@ const Art=(()=>{
     <text x="114" y="174" font-size="21">1944</text></g>
     ${wad(114,139,.4,15)}
   </g>`)}
- return {svg,icon,wad,wordmark,coin,hand,paperBall,desk,book};
+ return {svg,icon,wad,coin,hand,paperBall,desk,book};
 })();
 </script>
   <script>// Short physical effects. All sounds are made locally on a user gesture.
@@ -1802,6 +1795,7 @@ const Chalk=(()=>{
    // On rotation, measure the current layout without the previous animation frame.
    seal.removeAttribute('style');
    const target=board.getBoundingClientRect(),title=board.querySelector('.cover h1');
+   if(!heading.firstChild)heading.append(title.querySelector('.wordmark').cloneNode(true));
    const box=title.getBoundingClientRect();
    pose={x,y,startW,startH,target,endX:box.left+box.width/2-target.left,
      endY:box.top+box.height/2-target.top,endW:title.offsetWidth,logo:seal.offsetWidth,logoLeft:seal.offsetLeft,
@@ -1827,7 +1821,7 @@ const Chalk=(()=>{
      seal.style.transform=`scale(${size/logo/sx},${size/logo/sy})`;
    }
    const tx=target.width*.5+((endX-target.width*.5)*t),ty=mix(.39*target.height,endY,t);
-   heading.style.width=mix(startW*.61,endW,t)/sx+'px';
+   heading.style.width=mix(Math.min(startW*.78,startH*2),endW,t)/sx+'px';
    heading.style.transform=`translate(${tx}px,${ty}px) translate(-50%,-50%) scaleY(${sx/sy}) rotate(-1deg)`;
  }
  function skip(play=true){
@@ -1845,7 +1839,6 @@ const Chalk=(()=>{
    active=true;ready=0;pose=null;
    document.body.classList.add('arrival');
    room.classList.toggle('tall',innerWidth/innerHeight<1.02);
-   heading.innerHTML=Art.wordmark();
    board.inert=true;door.hidden=false;door.focus({preventScroll:true});
    function move(time){
      if(!active)return;
@@ -1989,7 +1982,7 @@ const pc=n=>fa(n*100)+'٪';
 const shade=r=>r?'قرمز':'آبی';
 const tone=r=>r?'red':'blue';
 const side=r=>`<b class="${tone(r)}">${shade(r)}</b>`;
-const title='گل یا پوچ';
+const openingQuestion=document.title;
 const names=['اولین حدس','نقشهٔ تو','آزمایش سکه','امتیازهای تازه','چهار تا کارت','راز عدد ۷۵','نوبت حدس زدن','جان فون نویمان','دو نقش، یه عدد','کارت رو نشون بدم؟','آخرین حدس','جواب سؤال اول'];
 // The optional lab has a saved state of its own, outside the numbered story.
 const LAB=names.length,FINAL=LAB-1,correctAnswer=1,labTitle='آزمایشگاه گل یا پوچ';
@@ -2230,7 +2223,7 @@ function showPage(i,screen=null){
  busy=false;clearTimeout(clock);clearTimeout(saveTimer);
  chapter=i;entry=screen;
  document.body.dataset.scene='s'+i;
- document.title=chapter===LAB?labTitle:chapter?names[chapter]+' | '+title:title;
+ document.title=chapter===LAB?labTitle:chapter?names[chapter]+' | '+openingQuestion:openingQuestion;
  chrome();draw(true);
 }
 function welcome(newGame=false){
@@ -2258,7 +2251,7 @@ function pair(){
    ${hand(r,{singleButton:chapter===0})}<span class="surprise">${paperBall()}</span></button>`).join('')}</div>`;
 }
 function home(){
- const name=`<h1 aria-label="${title}">${Art.wordmark()}</h1>`;
+ const name=`<h1><span class="wordmark">${openingQuestion}</span></h1>`;
  if(entry==='choice'){
    return `<section class="cover returning">
     ${name}
@@ -2268,10 +2261,7 @@ function home(){
  }
  if(entry==='intro'){
    return `<section class="cover welcome">
-    <div class="opening-heading">
-     ${name}
-     <p class="intro-line">آخه کی با سکه انداختن تصمیم می‌گیره؟</p>
-    </div>
+    ${name}
     <p class="opening-clue">شاید ما همیشه فکر کنیم برای اینکه بهترین تصمیم رو بگیریم، باید دقیق برنامه‌ریزی کنیم و بتونیم نتیجه‌ش رو پیش‌بینی کنیم.</p>
     <p class="opening-clue">ولی واقعاً همیشه همین‌طوره؟ یا می‌شه بعضی وقتا انتخاب رو سپرد به شانس و بهترین تصمیم رو گرفت؟</p>
     <p class="opening-answer">امروز می‌خوایم با هم گل یا پوچ بازی کنیم و سعی کنیم جواب همین سؤال رو پیدا کنیم.</p>
@@ -2406,14 +2396,13 @@ function rowHistory(m,s){
 }
 function round(s){
  const a=s.moves,n=a.length,done=n>=10,caught=s.guesses.filter((g,i)=>g===a[i]).length;
- const hit=n>0&&a[n-1]===s.guesses[n-1];
- const result=n?`من گفتم ${shade(s.guesses[n-1])}. ${hit?'پیداش کردم!':`اشتباه کردم، گل توی دست ${shade(a[n-1])} بود. تو بردی!`}`:'هر کاغذ یعنی برد تو، هر ضربدر یعنی برد من.';
+ const result=n?`من گفتم ${shade(s.guesses[n-1])}.`:'هر کاغذ یعنی برد تو، هر ضربدر یعنی برد من.';
  const heading=!n?'حالا جای من و تو عوض می‌شه!':done?'کجا دستت رو خوندم؟':n===9?'قرمز یا آبی؟':'اگه هر دومون فکر کنیم چی؟';
  return duo(`<h2>${heading}</h2>
  <p class="thought">${done?patternNote(s):betweenTurns(a)}</p>
  <div class="score"><span>برد تو <b>${fa(n-caught)}</b></span><span>برد من <b>${fa(caught)}</b></span></div>
  ${rowHistory(a,s.guesses)}
- ${done?`<div class="recap" id="recap" role="status"><span id="turn-review">روی هر دایره بزنی، می‌گم چطور حدس زدم.</span>${nextHint(' تا ببینیم اگه هر بار شانسی انتخاب کنی گل توی کدوم دست باشه، چی می‌شه.')}</div>
+ ${done?`<div class="recap" id="recap" role="status"><span id="turn-review">روی هر دایره بزن تا دلیل حدسم رو ببینی.</span>${nextHint(' تا ببینیم اگه هر بار شانسی انتخاب کنی گل توی کدوم دست باشه، چی می‌شه.')}</div>
  <div class="acts">${btn('reset','تکرار ۱۰ دست','outline','reset')}</div>`:
  `<div class="caption" id="result" role="status">${result}</div>`}`,
  `<div class="contest"><div class="hands">${handButton(1,done)}${handButton(0,done)}</div>
@@ -2429,7 +2418,7 @@ function put(s,r){
  hidden.classList.add('reveal');guessed.classList.add('searched');
  $$('.hand').forEach(b=>b.setAttribute('aria-disabled','true'));
  $('.turn').textContent=`من گفتم ${shade(g)}.`;
- $('#result').textContent=ok?'پیداش کردم!':'پوچ بود! تو بردی.';
+ $('#result').textContent='';
  pause(820,()=>{draw();if(s.moves.length===10)revealResult($('#recap'))},510);
 }
 function coinReport(guess,last=null){
@@ -2779,7 +2768,7 @@ function reflect(s){
    `data-n="${i}" aria-pressed="${s.answer===i}" ${marked?`aria-label="${label} ${verdict}"`:''} ${solved?'disabled':''}`);
  }).join('');
  const question=s.answer==null?
-  '<h2>خب، آخه کی با سکه انداختن تصمیم می‌گیره؟</h2><p>یادته اول بازی این سؤال رو ازت پرسیدم؟ تو که این همه فکر کردی، چرا آخرش انتخابت رو سپردی به شانس؟</p>':
+  `<h2>${openingQuestion}</h2><p>یادته اول بازی این سؤال رو ازت پرسیدم؟ تو که این همه فکر کردی، چرا آخرش انتخابت رو سپردی به شانس؟</p>`:
   '<h2>پس چرا انتخابت رو سپردی به شانس؟</h2>';
  return duo(question+result,
  `<div class="reasons">${choices}</div>`,`reflection ${solved?'finished':s.answer!=null?'retrying':''}`);
@@ -2933,7 +2922,7 @@ function dialog(type){
   title='از اول بازی کنیم؟';
   body=`<p>با شروع دست اول، بازی تازه جای این بازی رو می‌گیره.</p><div class="acts">${btn('newgame','شروع از اول','main','reset')+btn('close','برگشت به بازی','outline','')}</div>`;
  }else{
-  title=entry?'گل یا پوچ':chapter===LAB?labTitle:names[chapter];
+  title=entry?openingQuestion:chapter===LAB?labTitle:names[chapter];
   body=`<p>${guide(chapter)}</p>
    ${chapter===7?btn('bio','بیشتر دربارهٔ فون نویمان','ghost','book'):''}
    ${btn('tour','آموزش دکمه‌های تخته','outline','hint')}
